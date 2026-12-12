@@ -25,8 +25,8 @@ stages:
       size: 12288
     - path: src/train.py
       hash: md5
-      md5: 79380fbef13712804c5998978ffac54f
-      size: 1531
+      md5: 073b643c5e7ee5528ee390f84f6550c3
+      size: 1591
     params:
       params.yaml:
         prepare.random_state: 42
@@ -37,12 +37,12 @@ stages:
     outs:
     - path: metrics/train_metrics.json
       hash: md5
-      md5: fd17cab37106d308db498f787c4c8048
-      size: 44
+      md5: 21a53db6ef3126cb0cf50be696671e76
+      size: 47
     - path: models/random_forest.pkl
       hash: md5
-      md5: 4a31111931b085f0723924e7b24dd796
-      size: 163505
+      md5: 8ddaa46cae7a6761ec0e41bfa4c8dabf
+      size: 163473
   evaluate:
     cmd: python src/evaluate.py
     deps:
@@ -52,12 +52,12 @@ stages:
       size: 12288
     - path: models/random_forest.pkl
       hash: md5
-      md5: 4a31111931b085f0723924e7b24dd796
-      size: 163505
+      md5: 8ddaa46cae7a6761ec0e41bfa4c8dabf
+      size: 163473
     - path: src/evaluate.py
       hash: md5
-      md5: cd76baf2a79c0726761ee41176d72e98
-      size: 1594
+      md5: 0892e5ed81ad7387e7956f0f8fd48564
+      size: 1655
     params:
       params.yaml:
         prepare.random_state: 42
@@ -65,5 +65,29 @@ stages:
     outs:
     - path: metrics/eval_metrics.json
       hash: md5
-      md5: b0bd1af29247b7c41e7fd06a1fb9782c
-      size: 1188
+      md5: 6b930cea3529722d0ef3b9658607dd72
+      size: 1241
+  deploy:
+    cmd: python scripts/deploy.py
+    deps:
+    - path: metrics/eval_metrics.json
+      hash: md5
+      md5: 6b930cea3529722d0ef3b9658607dd72
+      size: 1241
+    - path: models/random_forest.pkl
+      hash: md5
+      md5: 8ddaa46cae7a6761ec0e41bfa4c8dabf
+      size: 163473
+    - path: scripts/deploy.py
+      hash: md5
+      md5: 9f9ed6dd22fb5689f6d9a4fda6a4f77b
+      size: 1955
+    outs:
+    - path: metrics/best_metrics.json
+      hash: md5
+      md5: 8df163c8e739ded8206092ea5aa6ed90
+      size: 147
+    - path: models/production_model.pkl
+      hash: md5
+      md5: 8ddaa46cae7a6761ec0e41bfa4c8dabf
+      size: 163473

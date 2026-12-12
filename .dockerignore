@@ -1,0 +1,20 @@
+﻿# Ne jamais intégrer les identifiants ni les caches
+.git
+.dvc/config.local
+.dvc/cache
+.dvc/tmp
+.venv
+venv
+__pycache__
+*.pyc
+reports
+b2.env
+
+# Les données sont récupérées avec dvc pull
+data/*
+!data/*.dvc
+
+# Les modèles sont récupérés avec DVC
+models/*
+# Exception : modèle de production éventuellement embarqué
+!models/production_model.pkl

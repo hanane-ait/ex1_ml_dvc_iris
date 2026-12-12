@@ -1,0 +1,5 @@
+{
+    "best_accuracy": 0.9333333333333333,
+    "source_eval_metrics": "metrics/eval_metrics.json",
+    "source_model": "models/random_forest.pkl"
+}

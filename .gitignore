@@ -1,14 +1,11 @@
-# Environnements Python
+# Environnements et caches Python
 .venv/
 venv/
 __pycache__/
 *.pyc
 
-# NE PAS ignorer .dvc/ en entier : .dvc/config (remotes, endpoint, region) doit etre versionne.
-# Le cache (.dvc/cache), les fichiers temporaires et .dvc/config.local (identifiants B2)
-# sont exclus par .dvc/.gitignore, cree par "dvc init".
-# Les fichiers de donnees suivis par DVC sont ignores par data/.gitignore (cree par "dvc add").
-
-models/
-metrics/
+# Rapport CML
 reports/
+
+# Fichier contenant les identifiants Backblaze
+b2.env

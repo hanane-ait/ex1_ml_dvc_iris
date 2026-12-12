@@ -26,7 +26,7 @@ def main():
         lines.extend([
             "### Entraînement",
             f"- Accuracy : `{train_metrics.get('accuracy', 'N/A')}`",
-            f"- F1-score : `{train_metrics.get('f1', 'N/A')}`",
+            f"- F1-score : `{train_metrics.get('f1_score', 'N/A')}`",
             "",
         ])
 
@@ -34,7 +34,7 @@ def main():
         lines.extend([
             "### Évaluation",
             f"- Accuracy : `{eval_metrics.get('accuracy', 'N/A')}`",
-            f"- F1-score : `{eval_metrics.get('f1', 'N/A')}`",
+            f"- F1-score : `{eval_metrics.get('f1_score', 'N/A')}`",
             "",
         ])
 
